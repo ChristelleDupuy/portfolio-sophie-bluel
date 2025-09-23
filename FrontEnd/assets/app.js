@@ -90,8 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --- Vérifier si on est connecté ---
-  const token = localStorage.getItem("token");
-  if (token) {
+  if (isLoggedIn()) {
     editBanner.classList.remove("hidden");
     editButton.classList.remove("hidden");
     filtersContainer.classList.add("hidden");
