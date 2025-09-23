@@ -7,6 +7,23 @@ document.addEventListener('DOMContentLoaded', () => {
   let allWorks = [];
   window.allWorks = allWorks;
 
+  // Fonction pour décrypter le JWT
+  function isLoggedIn() {
+    let loggedIn;
+    const token = window.localStorage.getItem("token");
+    if (token != null) {
+      const arrayToken = token.split(".");
+      const tokenPayload = JSON.parse(atob(arrayToken[1]));
+  
+      const expiration = new Date(tokenPayload.exp * 1000);
+  
+      loggedIn = expiration > Date.now();
+    } else {
+      loggedIn = false;
+    }
+    return loggedIn;
+  }
+
   // Fonction pour afficher la galerie
   function renderGallery(works) {
     gallery.innerHTML = '';
