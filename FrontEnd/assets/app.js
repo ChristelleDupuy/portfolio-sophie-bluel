@@ -316,7 +316,7 @@ document.addEventListener('DOMContentLoaded', () => {
         categorySelect.appendChild(option);
       });
 
-      if (!token) {
+      if (!isLoggedIn()) {
         const btnAll = document.createElement('button');
         btnAll.textContent = 'Tous';
         btnAll.classList.add('active');
